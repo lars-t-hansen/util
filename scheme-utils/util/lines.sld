@@ -1,12 +1,6 @@
-(define-library (util lines)
-  (export lines)
-  (import (scheme base))
-  (begin
+;; "lines" was moved into io as "read-lines"
 
-    (define (lines . rest)
-      (let ((inp (if (null? rest) (current-input-port) (car rest))))
-	(let loop ((ls '()))
-	  (let ((l (read-line inp)))
-	    (if (eof-object? l)
-		(reverse ls)
-		(loop (cons l ls)))))))))
+(define-library (util lines)
+  (export (rename read-lines lines))
+  (import (scheme base))
+  (import (util io)))
